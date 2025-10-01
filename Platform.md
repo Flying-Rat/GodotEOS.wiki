@@ -10,7 +10,6 @@ Supported functions
 | Function (interface) | Notes |
 | --- | --- |
 | InitializePlatform(options) | Initializes EOS SDK and creates an EOS platform handle. Keeps temporary CharString objects alive for pointer lifetime. Performs basic validation of required options. |
-| GetPlatformHandle() | Returns EOS_HPlatform handle or nullptr. |
 | IsOnline() | Returns true if platform initialized and online. |
 | SetLogLevel(level) | Maps integer levels to EOS log levels and calls EOS_Logging_SetLogLevel. |
 

@@ -14,8 +14,6 @@ Supported functions
 | GetFriendInfo(friend_id) | Returns friend info from `UserInfo` cache if available; otherwise indicates to call `QueryFriendInfo()` first. |
 | QueryFriendInfo(friend_id) | Uses `UserInfo` subsystem to query and cache a friend's info. |
 | QueryAllFriendsInfo() | Iterates cached friends and requests `UserInfo` queries for each cached friend; returns false if friends list not cached. |
-| SetFriendsQueryCallback(callback) | Stores Callable invoked after query completes. |
-| SetFriendInfoQueryCallback(callback) | Stores Callable invoked after friend info queries.
 
 Notes, limitations & TODOs:
 - `GetFriendsList()` requires that `QueryFriends()` has previously completed successfully; otherwise callers receive an empty list and a warning. Consider `QueryAllFriendsInfo()` automatically triggering `QueryFriends()` if not cached.

@@ -7,7 +7,7 @@ Handles querying and caching user profile information (display name, nickname, l
 
 Supported functions
 
-| Function (interface) | Notes |
+| Function | Notes |
 | --- | --- |
 | QueryUserInfo(local_user_id, target_user_id) | Initiates EOS user info query and caches result. |
 | GetCachedUserInfo(local_user_id, target_user_id) | Returns cached dictionary or empty dict if not present. |

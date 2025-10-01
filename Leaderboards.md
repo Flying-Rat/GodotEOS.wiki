@@ -11,13 +11,10 @@ Supported functions
 | --- | --- |
 | QueryLeaderboardDefinitions() | Retrieves leaderboard metadata from EOS. Requires logged-in user. |
 | QueryLeaderboardRanks(leaderboard_id, limit) | Queries ranks for a leaderboard. Preserves leaderboard_id in context to avoid dangling pointers. |
-| QueryLeaderboardUserScores(leaderboard_id, user_ids) | Queries scores for given users. Stores stat_name in context to ensure lifetime. Validates product user IDs. |
+| QueryLeaderboardUserScores(leaderboard_id, user_ids) | WIP: Queries scores for given users. Stores stat_name in context to ensure lifetime. Validates product user IDs. |
 | GetLeaderboardDefinitions() | Returns cached definitions. |
 | GetLeaderboardRanks() | Returns cached ranks. |
-| GetLeaderboardUserScores() | Returns last fetched dictionary of user scores. |
-| SetLeaderboardDefinitionsCallback(callback) | Callable invoked on query completion. |
-| SetLeaderboardRanksCallback(callback) | Callable invoked on rank query completion. |
-| SetLeaderboardUserScoresCallback(callback) | Callable invoked on user scores completion. |
+| GetLeaderboardUserScores() | WIP: Returns last fetched dictionary of user scores. |
 
 Notes, limitations & TODOs:
 - Leaderboard operations require a logged-in user and valid leaderboard definitions to be present for user score queries.

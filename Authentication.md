@@ -7,7 +7,7 @@ The Authentication subsystem wraps EOS Auth/Connect and provides multiple login 
 
 Supported functions
 
-| Function (interface) | Notes |
+| Function | Notes |
 | --- | --- |
 | Login(login_type, credentials) | Implements `epic_account`, `device_id`, `exchange_code`, `persistent_auth`, `account_portal`, `dev`/`developer` flows. Performs validation of credentials where applicable. |
 | Logout() | Initiates EOS logout on both Connect and Auth interfaces. Uses callbacks to finalize logout and reset state. |
@@ -17,10 +17,6 @@ Supported functions
 | GetEpicAccountId() | Returns `epic_account_id` handle (may be nullptr). |
 | GetDisplayName() | Returns `display_name` cached after login or user info updates. |
 | GetLoginStatus() | Returns EOS login status as int. |
-| SetLoginCallback(callback) | Stores a `Callable` to be invoked on login completion. |
-| GetLoginCallback() | Returns the stored login `Callable`. |
-| SetLogoutCallback(callback) | Stores a `Callable` to be invoked when logout completes. |
-| GetLogoutCallback() | Returns the stored logout `Callable`. |
 
 Notes, limitations & TODOs:
 - The implementation relies on the Platform subsystem being initialized and online; login/logout calls will fail early if the platform is not available.

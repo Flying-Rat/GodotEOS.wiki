@@ -17,14 +17,10 @@ Supported functions
 | GetPlayerAchievements() | Returns cached player achievements array. |
 | GetAchievementDefinition(achievement_id) | Copies the definition from EOS and returns a dictionary. |
 | GetPlayerAchievement(achievement_id) | Implementation present in header but heavy lookup relies on cached state; verify behavior when not cached. |
-| SetAchievementDefinitionsCallback(callback) | Callable invoked on completion. |
-| SetPlayerAchievementsCallback(callback) | Callable invoked on completion. |
-| SetAchievementsUnlockedCallback(callback) | Callable invoked when unlock completes. |
 | IngestStat(stat_name, amount) | Submits stat ingest using a context that keeps string storage alive. |
 | QueryStats() | Queries stats for the current player. |
 | GetStats() | Returns cached stats. |
 | GetStat(stat_name) | Returns stat dictionary if available. |
-| SetStatsCallback(callback) | Callable invoked after stat queries.
 
 Notes, limitations & TODOs:
 - Implementation uses context structs to hold std::string storage for UTF-8 pointers; this was addressed to prevent dangling pointer issues.
