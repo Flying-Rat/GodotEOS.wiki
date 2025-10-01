@@ -1,17 +1,24 @@
 # GodotEOS Wiki
 
-Welcome to the GodotEOS documentation! This wiki provides comprehensive documentation for the GodotEOS GDExtension, which integrates Epic Online Services (EOS) with Godot Engine.
+Welcome to the **GodotEOS documentation**! This wiki provides comprehensive documentation for the GodotEOS GDExtension, which integrates Epic Online Services (EOS) with Godot Engine.
+
+---
 
 ## Overview
 
-GodotEOS is a GDExtension that provides seamless integration between Godot Engine and Epic Online Services, enabling developers to implement online features such as authentication, achievements, leaderboards, and social features in their Godot games.
+GodotEOS is a GDExtension that provides **seamless integration** between Godot Engine and Epic Online Services, enabling developers to implement online features such as authentication, achievements, leaderboards, and social features in their Godot games.
+
+---
 
 ## Getting Started
 
 Before diving into the specific subsystems, make sure you have:
-- Godot Engine 4.x installed
-- Epic Online Services SDK configured
-- GodotEOS GDExtension properly set up in your project
+
+- ✅ **Godot Engine 4.x** installed
+- ✅ **Epic Online Services SDK** configured
+- ✅ **GodotEOS GDExtension** properly set up in your project
+
+---
 
 ## Subsystems
 
@@ -29,12 +36,41 @@ The GodotEOS integration is organized into several subsystems, each handling spe
 - **[Achievements](Achievements)** — Achievement querying and unlocking
 - **[Leaderboards](Leaderboards)** — Leaderboard queries and user score management
 
+---
+
 ## Documentation Notes
 
 Each subsystem page documents:
+
 - **Supported API surface** — What functionality is currently implemented
 - **Usage examples** — How to use the subsystem in your Godot project
 - **Known limitations** — Current restrictions and unsupported features
 - **API reference** — Available methods and properties
 
-Use these pages as a developer-facing quick reference for what functionality is available via the `GodotEOS` singleton and underlying subsystems.
+Use these pages as a **developer-facing quick reference** for what functionality is available via the `GodotEOS` singleton and underlying subsystems.
+
+---
+
+## Quick Links
+
+| Subsystem | Status | Description |
+|-----------|--------|-------------|
+| [Platform](Platform) | ✅ Core | Foundation for all EOS operations |
+| [Authentication](Authentication) | ✅ Ready | Login/logout and user management |
+| [User Info](UserInfo) | ✅ Ready | User profile data caching |
+| [Friends](Friends) | ✅ Ready | Social friend management |
+| [Achievements](Achievements) | ✅ Ready | Achievement and stats system |
+| [Leaderboards](Leaderboards) | ✅ Ready | Competitive ranking system |
+
+---
+
+## Contributing
+
+This documentation is maintained alongside the GodotEOS project. For questions, issues, or contributions:
+
+- **Issues**: Report bugs or request features
+- **Pull Requests**: Submit documentation improvements
+- **Discussions**: Join community conversations
+
+
+*Built with ❤️ for the Godot community*
