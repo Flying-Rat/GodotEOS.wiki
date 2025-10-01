@@ -1,42 +1,42 @@
 # Friends Subsystem
 
-Location: `godot_epic_extension/src/Friends`
+> **Location**: `godot_epic_extension/src/Friends`
 
-Summary:
-Provides querying of the user's friends list, retrieving cached friends list entries, and querying per-friend detailed user info via the `UserInfo` subsystem.
+## Overview
 
-Supported functions
+The Friends subsystem provides querying of the user's friends list, retrieving cached friends list entries, and querying per-friend detailed user info via the `UserInfo` subsystem. This subsystem handles all social friend management functionality.
 
-| Function (interface) | Notes |
-| --- | --- |
-| QueryFriends() | Initiates EOS friends list query; requires authenticated user. |
-| GetFriendsList() | Returns cached list; warns if not yet cached. |
-| GetFriendInfo(friend_id) | Returns friend info from `UserInfo` cache if available; otherwise indicates to call `QueryFriendInfo()` first. |
-| QueryFriendInfo(friend_id) | Uses `UserInfo` subsystem to query and cache a friend's info. |
-| QueryAllFriendsInfo() | Iterates cached friends and requests `UserInfo` queries for each cached friend; returns false if friends list not cached. |
+---
 
-Notes, limitations & TODOs:
-- `GetFriendsList()` requires that `QueryFriends()` has previously completed successfully; otherwise callers receive an empty list and a warning. Consider `QueryAllFriendsInfo()` automatically triggering `QueryFriends()` if not cached.
-- Many logging paths use `printerr` for non-fatal states; consider demoting these to warnings/info.
+## Supported Functions
 
-Implementation files:
-- `FriendsSubsystem.h` / `FriendsSubsystem.cpp`
+| Function | Description |
+|----------|-------------|
+| `QueryFriends()` | Initiates EOS friends list query; requires authenticated user |
+| `GetFriendsList()` | Returns cached list; warns if not yet cached |
+| `GetFriendInfo(friend_id)` | Returns friend info from `UserInfo` cache if available; otherwise indicates to call `QueryFriendInfo()` first |
+| `QueryFriendInfo(friend_id)` | Uses `UserInfo` subsystem to query and cache a friend's info |
+| `QueryAllFriendsInfo()` | Iterates cached friends and requests `UserInfo` queries for each cached friend; returns false if friends list not cached |
 
-## EOS SDK coverage
+---
 
-Mapping of EOS_Friends_* SDK functions to whether the extension currently calls them.
+## Notes & Limitations
 
-| EOS function | Implemented by extension | Notes |
-| --- | ---: | --- |
-| EOS_Friends_QueryFriends | Yes | Called in `QueryFriends()`. |
-| EOS_Friends_SendInvite | No | Not exposed by current public API. |
-| EOS_Friends_AcceptInvite | No | Not exposed. |
-| EOS_Friends_RejectInvite | No | Not exposed. |
-| EOS_Friends_GetFriendsCount | Yes | Used in `update_friends_list()` to get count. |
-| EOS_Friends_GetFriendAtIndex | Yes | Used to iterate and fetch each EpicAccountId. |
-| EOS_Friends_GetStatus | Yes | Used to determine friend relationship for each entry. |
-| EOS_Friends_AddNotifyFriendsUpdate | No | Notification registration not present in current code. |
-| EOS_Friends_RemoveNotifyFriendsUpdate | No | Not used. |
+- **Caching Dependency**: `GetFriendsList()` requires that `QueryFriends()` has previously completed successfully; otherwise callers receive an empty list and a warning
+---
 
-Notes:
-- The Friends subsystem primarily reads the cached friends list and queries per-friend info via `UserInfoSubsystem`. Invite/send/accept flows are not currently implemented.
+## EOS SDK Coverage
+
+Mapping of **EOS_Friends_* SDK functions** to implementation status:
+
+| EOS Function | Status | Notes |
+|--------------|--------|-------|
+| `EOS_Friends_QueryFriends` | ✅ Yes | Called in `QueryFriends()` |
+| `EOS_Friends_SendInvite` | ❌ No | Not exposed by current public API |
+| `EOS_Friends_AcceptInvite` | ❌ No | Not exposed |
+| `EOS_Friends_RejectInvite` | ❌ No | Not exposed |
+| `EOS_Friends_GetFriendsCount` | ✅ Yes | Used in `update_friends_list()` to get count |
+| `EOS_Friends_GetFriendAtIndex` | ✅ Yes | Used to iterate and fetch each EpicAccountId |
+| `EOS_Friends_GetStatus` | ✅ Yes | Used to determine friend relationship for each entry |
+| `EOS_Friends_AddNotifyFriendsUpdate` | ❌ No | Notification registration not present in current code |
+| `EOS_Friends_RemoveNotifyFriendsUpdate` | ❌ No | Not used |

@@ -1,53 +1,73 @@
 # Achievements Subsystem
 
-Location: `godot_epic_extension/src/Achievements`
+> **Location**: `godot_epic_extension/src/Achievements`
 
-Summary:
-Handles querying achievement definitions, querying player achievements, unlocking achievements and ingesting/querying stats.
+## Overview
 
-Supported functions
+The Achievements subsystem handles **achievement definitions**, **player achievements**, **achievement unlocking**, and **stats ingestion/querying**. This subsystem provides comprehensive support for Epic Online Services achievement and statistics functionality.
 
-| Function (interface) | Notes |
-| --- | --- |
-| QueryAchievementDefinitions() | Queries EOS achievement definitions; requires logged-in user. |
-| QueryPlayerAchievements() | Queries player achievements; requires logged-in user. |
-| UnlockAchievement(achievement_id) | Convenience wrapper that calls UnlockAchievements([id]). |
-| UnlockAchievements(achievement_ids) | Supports unlocking multiple achievements; persists ids in context to avoid dangling pointers. |
-| GetAchievementDefinitions() | Returns cached definitions array. |
-| GetPlayerAchievements() | Returns cached player achievements array. |
-| GetAchievementDefinition(achievement_id) | Copies the definition from EOS and returns a dictionary. |
-| GetPlayerAchievement(achievement_id) | Implementation present in header but heavy lookup relies on cached state; verify behavior when not cached. |
-| IngestStat(stat_name, amount) | Submits stat ingest using a context that keeps string storage alive. |
-| QueryStats() | Queries stats for the current player. |
-| GetStats() | Returns cached stats. |
-| GetStat(stat_name) | Returns stat dictionary if available. |
+---
 
-Notes, limitations & TODOs:
-- Implementation uses context structs to hold std::string storage for UTF-8 pointers; this was addressed to prevent dangling pointer issues.
-- All operations require a valid, logged-in ProductUserId; guards are in place to return early and warn if not authenticated.
-- Consider improving error propagation to Godot callers (more structured error dictionaries rather than console logs).
+## Supported Functions
 
-Implementation files:
-- `AchievementsSubsystem.h` / `AchievementsSubsystem.cpp`
+### Achievement Functions
 
-## EOS SDK coverage
+| Function | Description |
+|----------|-------------|
+| `QueryAchievementDefinitions()` | Queries EOS achievement definitions; requires logged-in user |
+| `QueryPlayerAchievements()` | Queries player achievements; requires logged-in user |
+| `UnlockAchievement(achievement_id)` | Convenience wrapper that calls `UnlockAchievements([id])` |
+| `UnlockAchievements(achievement_ids)` | Supports unlocking multiple achievements; persists IDs in context to avoid dangling pointers |
+| `GetAchievementDefinitions()` | Returns cached definitions array |
+| `GetPlayerAchievements()` | Returns cached player achievements array |
+| `GetAchievementDefinition(achievement_id)` | Copies the definition from EOS and returns a dictionary |
+| `GetPlayerAchievement(achievement_id)` | Implementation present in header but heavy lookup relies on cached state; verify behavior when not cached |
 
-Below is a mapping of EOS_Achievements_* SDK functions (from `eos_sdk/Include/eos_achievements.h`) to whether the extension currently calls them and short notes.
+### Stats Functions
 
-| EOS function | Implemented by extension | Notes |
-| --- | ---: | --- |
-| EOS_Achievements_QueryDefinitions | Yes | Called in QueryAchievementDefinitions(). |
-| EOS_Achievements_GetAchievementDefinitionCount | Indirect | Extension uses copy-by-index APIs after QueryDefinitions; count API not directly wrapped in public API. |
-| EOS_Achievements_CopyAchievementDefinitionV2ByIndex | No | Not directly used; extension copies by AchievementId instead. |
-| EOS_Achievements_CopyAchievementDefinitionV2ByAchievementId | Yes | Used in GetAchievementDefinition(). |
-| EOS_Achievements_QueryPlayerAchievements | Yes | Called in QueryPlayerAchievements(). |
-| EOS_Achievements_GetPlayerAchievementCount | Indirect | Extension iterates using copy-by-id rather than relying on count in public API. |
-| EOS_Achievements_CopyPlayerAchievementByIndex | No | Not used; extension copies by AchievementId. |
-| EOS_Achievements_CopyPlayerAchievementByAchievementId | Yes | Used in GetPlayerAchievement(). |
-| EOS_Achievements_UnlockAchievements | Yes | Called in UnlockAchievements(). Uses context to keep strings alive. |
-| EOS_Achievements_AddNotifyAchievementsUnlockedV2 | Yes | Registered in setup_notifications() to receive unlock events. |
-| EOS_Achievements_RemoveNotifyAchievementsUnlocked | Yes | Called in cleanup_notifications(). |
+| Function | Description |
+|----------|-------------|
+| `IngestStat(stat_name, amount)` | Submits stat ingest using a context that keeps string storage alive |
+| `QueryStats()` | Queries stats for the current player |
+| `GetStats()` | Returns cached stats |
+| `GetStat(stat_name)` | Returns stat dictionary if available |
 
-Notes:
-- This table was generated by reading `eos_achievements.h` and `AchievementsSubsystem.cpp` to identify direct SDK invocations. It captures functions used directly; some SDK helpers (like deprecated copy-by-index variants) are not used but could be added if needed.
-- If you want a complete, autogenerated coverage report across all subsystems, I can run a repo-wide symbol extraction and generate CSV/Markdown for each SDK header; tell me if you'd like that.
+---
+
+## Notes
+
+- **Authentication Required**: All operations require a valid, logged-in user; guards are in place to return early and warn if not authenticated
+
+---
+
+## EOS SDK Coverage
+
+### Achievement Functions
+
+Mapping of **EOS_Achievements_* SDK functions** to implementation status:
+
+| EOS Function | Status | Notes |
+|--------------|--------|-------|
+| `EOS_Achievements_QueryDefinitions` | ✅ Yes | Called in `QueryAchievementDefinitions()` |
+| `EOS_Achievements_GetAchievementDefinitionCount` | 🔄 Indirect | Extension uses copy-by-index APIs after QueryDefinitions; count API not directly wrapped |
+| `EOS_Achievements_CopyAchievementDefinitionV2ByIndex` | ❌ No | Not directly used; extension copies by AchievementId instead |
+| `EOS_Achievements_CopyAchievementDefinitionV2ByAchievementId` | ✅ Yes | Used in `GetAchievementDefinition()` |
+| `EOS_Achievements_QueryPlayerAchievements` | ✅ Yes | Called in `QueryPlayerAchievements()` |
+| `EOS_Achievements_GetPlayerAchievementCount` | 🔄 Indirect | Extension iterates using copy-by-id rather than relying on count in public API |
+| `EOS_Achievements_CopyPlayerAchievementByIndex` | ❌ No | Not used; extension copies by AchievementId |
+| `EOS_Achievements_CopyPlayerAchievementByAchievementId` | ✅ Yes | Used in `GetPlayerAchievement()` |
+| `EOS_Achievements_UnlockAchievements` | ✅ Yes | Called in `UnlockAchievements()`. Uses context to keep strings alive |
+| `EOS_Achievements_AddNotifyAchievementsUnlockedV2` | ✅ Yes | Registered in `setup_notifications()` to receive unlock events |
+| `EOS_Achievements_RemoveNotifyAchievementsUnlocked` | ✅ Yes | Called in `cleanup_notifications()` |
+
+### Stats Functions
+
+Mapping of **EOS_Stats_* SDK functions** to implementation status:
+
+| EOS Function | Status | Notes |
+|--------------|--------|-------|
+| `EOS_Stats_IngestStat` | ✅ Yes | Called in `IngestStat()`. Uses context to keep strings alive |
+| `EOS_Stats_QueryStats` | ✅ Yes | Called in `QueryStats()` |
+| `EOS_Stats_GetStatCount` | ✅ Yes | Used to iterate through stats in `GetStats()` |
+| `EOS_Stats_CopyStatByIndex` | ✅ Yes | Used in `GetStats()` to copy individual stat entries |
+| `EOS_Stats_CopyStatByName` | ✅ Yes | Used in `GetStat()` to retrieve specific stat by name |
