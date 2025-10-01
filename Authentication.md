@@ -7,20 +7,20 @@ The Authentication subsystem wraps EOS Auth/Connect and provides multiple login 
 
 Supported functions
 
-| Function (interface) | Supported | Notes |
-| --- | ---: | --- |
-| Login(login_type, credentials) | Yes | Implements `epic_account`, `device_id`, `exchange_code`, `persistent_auth`, `account_portal`, `dev`/`developer` flows. Performs validation of credentials where applicable. |
-| Logout() | Yes | Initiates EOS logout on both Connect and Auth interfaces. Uses callbacks to finalize logout and reset state. |
-| IsLoggedIn() | Yes | Returns internal `is_logged_in` flag. |
-| GetProductUserId() | Yes | Returns `local_user_id` (EOS_ProductUserId). May be nullptr if not logged in. |
-| SetProductUserId(product_user_id) | Yes | Sets `local_user_id` directly. |
-| GetEpicAccountId() | Yes | Returns `epic_account_id` handle (may be nullptr). |
-| GetDisplayName() | Yes | Returns `display_name` cached after login or user info updates. |
-| GetLoginStatus() | Yes | Returns EOS login status as int. |
-| SetLoginCallback(callback) | Yes | Stores a `Callable` to be invoked on login completion. |
-| GetLoginCallback() | Yes | Returns the stored login `Callable`. |
-| SetLogoutCallback(callback) | Yes | Stores a `Callable` to be invoked when logout completes. |
-| GetLogoutCallback() | Yes | Returns the stored logout `Callable`. |
+| Function (interface) | Notes |
+| --- | --- |
+| Login(login_type, credentials) | Implements `epic_account`, `device_id`, `exchange_code`, `persistent_auth`, `account_portal`, `dev`/`developer` flows. Performs validation of credentials where applicable. |
+| Logout() | Initiates EOS logout on both Connect and Auth interfaces. Uses callbacks to finalize logout and reset state. |
+| IsLoggedIn() | Returns internal `is_logged_in` flag. |
+| GetProductUserId() | Returns `local_user_id` (EOS_ProductUserId). May be nullptr if not logged in. |
+| SetProductUserId(product_user_id) | Sets `local_user_id` directly. |
+| GetEpicAccountId() | Returns `epic_account_id` handle (may be nullptr). |
+| GetDisplayName() | Returns `display_name` cached after login or user info updates. |
+| GetLoginStatus() | Returns EOS login status as int. |
+| SetLoginCallback(callback) | Stores a `Callable` to be invoked on login completion. |
+| GetLoginCallback() | Returns the stored login `Callable`. |
+| SetLogoutCallback(callback) | Stores a `Callable` to be invoked when logout completes. |
+| GetLogoutCallback() | Returns the stored logout `Callable`. |
 
 Notes, limitations & TODOs:
 - The implementation relies on the Platform subsystem being initialized and online; login/logout calls will fail early if the platform is not available.

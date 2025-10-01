@@ -7,13 +7,13 @@ Handles querying and caching user profile information (display name, nickname, l
 
 Supported functions
 
-| Function (interface) | Supported | Notes |
-| --- | ---: | --- |
-| QueryUserInfo(local_user_id, target_user_id) | Yes | Initiates EOS user info query and caches result. |
-| GetCachedUserInfo(local_user_id, target_user_id) | Yes | Returns cached dictionary or empty dict if not present. |
-| GetUserDisplayName(local_user_id, target_user_id) | Yes | Convenience method that returns display name or nickname fallback. |
-| IsUserInfoCached(local_user_id, target_user_id) | Yes | Returns true if cached. |
-| ClearCache() | Yes | Clears internal cache. |
+| Function (interface) | Notes |
+| --- | --- |
+| QueryUserInfo(local_user_id, target_user_id) | Initiates EOS user info query and caches result. |
+| GetCachedUserInfo(local_user_id, target_user_id) | Returns cached dictionary or empty dict if not present. |
+| GetUserDisplayName(local_user_id, target_user_id) | Convenience method that returns display name or nickname fallback. |
+| IsUserInfoCached(local_user_id, target_user_id) | Returns true if cached. |
+| ClearCache() | Clears internal cache. |
 
 Notes, limitations & TODOs:
 - The subsystem is used by FriendsSubsystem to provide friendly display names. When the cache is missing, callers must trigger `QueryUserInfo` explicitly.

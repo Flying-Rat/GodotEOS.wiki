@@ -7,24 +7,24 @@ Handles querying achievement definitions, querying player achievements, unlockin
 
 Supported functions
 
-| Function (interface) | Supported | Notes |
-| --- | ---: | --- |
-| QueryAchievementDefinitions() | Yes | Queries EOS achievement definitions; requires logged-in user. |
-| QueryPlayerAchievements() | Yes | Queries player achievements; requires logged-in user. |
-| UnlockAchievement(achievement_id) | Yes | Convenience wrapper that calls UnlockAchievements([id]). |
-| UnlockAchievements(achievement_ids) | Yes | Supports unlocking multiple achievements; persists ids in context to avoid dangling pointers. |
-| GetAchievementDefinitions() | Yes | Returns cached definitions array. |
-| GetPlayerAchievements() | Yes | Returns cached player achievements array. |
-| GetAchievementDefinition(achievement_id) | Yes | Copies the definition from EOS and returns a dictionary. |
-| GetPlayerAchievement(achievement_id) | Partial | Implementation present in header but heavy lookup relies on cached state; verify behavior when not cached. |
-| SetAchievementDefinitionsCallback(callback) | Yes | Callable invoked on completion. |
-| SetPlayerAchievementsCallback(callback) | Yes | Callable invoked on completion. |
-| SetAchievementsUnlockedCallback(callback) | Yes | Callable invoked when unlock completes. |
-| IngestStat(stat_name, amount) | Yes | Submits stat ingest using a context that keeps string storage alive. |
-| QueryStats() | Yes | Queries stats for the current player. |
-| GetStats() | Yes | Returns cached stats. |
-| GetStat(stat_name) | Yes | Returns stat dictionary if available. |
-| SetStatsCallback(callback) | Yes | Callable invoked after stat queries.
+| Function (interface) | Notes |
+| --- | --- |
+| QueryAchievementDefinitions() | Queries EOS achievement definitions; requires logged-in user. |
+| QueryPlayerAchievements() | Queries player achievements; requires logged-in user. |
+| UnlockAchievement(achievement_id) | Convenience wrapper that calls UnlockAchievements([id]). |
+| UnlockAchievements(achievement_ids) | Supports unlocking multiple achievements; persists ids in context to avoid dangling pointers. |
+| GetAchievementDefinitions() | Returns cached definitions array. |
+| GetPlayerAchievements() | Returns cached player achievements array. |
+| GetAchievementDefinition(achievement_id) | Copies the definition from EOS and returns a dictionary. |
+| GetPlayerAchievement(achievement_id) | Implementation present in header but heavy lookup relies on cached state; verify behavior when not cached. |
+| SetAchievementDefinitionsCallback(callback) | Callable invoked on completion. |
+| SetPlayerAchievementsCallback(callback) | Callable invoked on completion. |
+| SetAchievementsUnlockedCallback(callback) | Callable invoked when unlock completes. |
+| IngestStat(stat_name, amount) | Submits stat ingest using a context that keeps string storage alive. |
+| QueryStats() | Queries stats for the current player. |
+| GetStats() | Returns cached stats. |
+| GetStat(stat_name) | Returns stat dictionary if available. |
+| SetStatsCallback(callback) | Callable invoked after stat queries.
 
 Notes, limitations & TODOs:
 - Implementation uses context structs to hold std::string storage for UTF-8 pointers; this was addressed to prevent dangling pointer issues.

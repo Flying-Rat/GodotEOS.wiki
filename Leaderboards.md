@@ -7,17 +7,17 @@ Handles leaderboard definitions, querying ranks, and querying user scores for sp
 
 Supported functions
 
-| Function (interface) | Supported | Notes |
-| --- | ---: | --- |
-| QueryLeaderboardDefinitions() | Yes | Retrieves leaderboard metadata from EOS. Requires logged-in user. |
-| QueryLeaderboardRanks(leaderboard_id, limit) | Yes | Queries ranks for a leaderboard. Preserves leaderboard_id in context to avoid dangling pointers. |
-| QueryLeaderboardUserScores(leaderboard_id, user_ids) | Yes | Queries scores for given users. Stores stat_name in context to ensure lifetime. Validates product user IDs. |
-| GetLeaderboardDefinitions() | Yes | Returns cached definitions. |
-| GetLeaderboardRanks() | Yes | Returns cached ranks. |
-| GetLeaderboardUserScores() | Yes | Returns last fetched dictionary of user scores. |
-| SetLeaderboardDefinitionsCallback(callback) | Yes | Callable invoked on query completion. |
-| SetLeaderboardRanksCallback(callback) | Yes | Callable invoked on rank query completion. |
-| SetLeaderboardUserScoresCallback(callback) | Yes | Callable invoked on user scores completion. |
+| Function (interface) | Notes |
+| --- | --- |
+| QueryLeaderboardDefinitions() | Retrieves leaderboard metadata from EOS. Requires logged-in user. |
+| QueryLeaderboardRanks(leaderboard_id, limit) | Queries ranks for a leaderboard. Preserves leaderboard_id in context to avoid dangling pointers. |
+| QueryLeaderboardUserScores(leaderboard_id, user_ids) | Queries scores for given users. Stores stat_name in context to ensure lifetime. Validates product user IDs. |
+| GetLeaderboardDefinitions() | Returns cached definitions. |
+| GetLeaderboardRanks() | Returns cached ranks. |
+| GetLeaderboardUserScores() | Returns last fetched dictionary of user scores. |
+| SetLeaderboardDefinitionsCallback(callback) | Callable invoked on query completion. |
+| SetLeaderboardRanksCallback(callback) | Callable invoked on rank query completion. |
+| SetLeaderboardUserScoresCallback(callback) | Callable invoked on user scores completion. |
 
 Notes, limitations & TODOs:
 - Leaderboard operations require a logged-in user and valid leaderboard definitions to be present for user score queries.

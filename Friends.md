@@ -7,15 +7,15 @@ Provides querying of the user's friends list, retrieving cached friends list ent
 
 Supported functions
 
-| Function (interface) | Supported | Notes |
-| --- | ---: | --- |
-| QueryFriends() | Yes | Initiates EOS friends list query; requires authenticated user. |
-| GetFriendsList() | Yes (cached) | Returns cached list; warns if not yet cached. |
-| GetFriendInfo(friend_id) | Yes | Returns friend info from `UserInfo` cache if available; otherwise indicates to call `QueryFriendInfo()` first. |
-| QueryFriendInfo(friend_id) | Yes | Uses `UserInfo` subsystem to query and cache a friend's info. |
-| QueryAllFriendsInfo() | Yes | Iterates cached friends and requests `UserInfo` queries for each cached friend; returns false if friends list not cached. |
-| SetFriendsQueryCallback(callback) | Yes | Stores Callable invoked after query completes. |
-| SetFriendInfoQueryCallback(callback) | Yes | Stores Callable invoked after friend info queries.
+| Function (interface) | Notes |
+| --- | --- |
+| QueryFriends() | Initiates EOS friends list query; requires authenticated user. |
+| GetFriendsList() | Returns cached list; warns if not yet cached. |
+| GetFriendInfo(friend_id) | Returns friend info from `UserInfo` cache if available; otherwise indicates to call `QueryFriendInfo()` first. |
+| QueryFriendInfo(friend_id) | Uses `UserInfo` subsystem to query and cache a friend's info. |
+| QueryAllFriendsInfo() | Iterates cached friends and requests `UserInfo` queries for each cached friend; returns false if friends list not cached. |
+| SetFriendsQueryCallback(callback) | Stores Callable invoked after query completes. |
+| SetFriendInfoQueryCallback(callback) | Stores Callable invoked after friend info queries.
 
 Notes, limitations & TODOs:
 - `GetFriendsList()` requires that `QueryFriends()` has previously completed successfully; otherwise callers receive an empty list and a warning. Consider `QueryAllFriendsInfo()` automatically triggering `QueryFriends()` if not cached.
