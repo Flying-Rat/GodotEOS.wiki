@@ -82,28 +82,6 @@ Use these pages as a **developer-facing quick reference** for what functionality
 
 ---
 
-## Planned Features
-
-### High Priority (Easy to Implement)
-These interfaces are planned for near-term development due to their relatively straightforward implementation:
-
-- **Presence** — User online status and presence information
-- **Reports** — Player reporting functionality
-- **Metrics** — Telemetry and analytics data submission
-- **TitleStorage** — Cloud-based title storage
-- **UI** — Epic Games overlay UI integration
-
-### Future Development (Complex)
-These interfaces require more complex implementation and are planned for later phases:
-
-- **AntiCheat** — Anti-cheat client and server systems
-- **Sessions** — Multiplayer session management
-- **Lobby** — Lobby-based matchmaking system
-- **Invites** — Custom invitation system
-- **Mods** — Modding support and management
-
----
-
 ## Contributing
 
 This documentation is maintained alongside the GodotEOS project. For questions, issues, or contributions:
