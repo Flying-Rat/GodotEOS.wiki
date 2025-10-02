@@ -59,7 +59,7 @@ Use these pages as a **developer-facing quick reference** for what functionality
 
 ---
 
-## Quick Links
+## EOS Integration Progress
 
 | Subsystem | Status | Description |
 |-----------|--------|-------------|
@@ -69,6 +69,38 @@ Use these pages as a **developer-facing quick reference** for what functionality
 | [Friends](Friends) | ✅ Ready | Social friend management |
 | [Achievements](Achievements) | ✅ Ready | Achievement and stats system |
 | [Leaderboards](Leaderboards) | ✅ Ready | Competitive ranking system |
+| Presence | 🔄 Planned | User online status |
+| Reports | 🔄 Planned | Player reporting functionality |
+| Metrics | 🔄 Planned | Telemetry and analytics |
+| TitleStorage | 🔄 Planned | Cloud-based title storage |
+| UI | 🔄 Planned | Epic Games overlay UI |
+| AntiCheat | 📅 Future | Anti-cheat systems |
+| Sessions | 📅 Future | Multiplayer session management |
+| Lobby | 📅 Future | Lobby matchmaking |
+| Invites | 📅 Future | Custom invitation system |
+| Mods | 📅 Future | Modding support |
+
+---
+
+## Planned Features
+
+### High Priority (Easy to Implement)
+These interfaces are planned for near-term development due to their relatively straightforward implementation:
+
+- **Presence** — User online status and presence information
+- **Reports** — Player reporting functionality
+- **Metrics** — Telemetry and analytics data submission
+- **TitleStorage** — Cloud-based title storage
+- **UI** — Epic Games overlay UI integration
+
+### Future Development (Complex)
+These interfaces require more complex implementation and are planned for later phases:
+
+- **AntiCheat** — Anti-cheat client and server systems
+- **Sessions** — Multiplayer session management
+- **Lobby** — Lobby-based matchmaking system
+- **Invites** — Custom invitation system
+- **Mods** — Modding support and management
 
 ---
 
@@ -78,7 +110,7 @@ This documentation is maintained alongside the GodotEOS project. For questions, 
 
 - **Issues**: Report bugs or request features
 - **Pull Requests**: Submit documentation improvements
-- **Discussions**: Join community conversations
 
 
 *Built with ❤️ for the Godot community*
+
