@@ -9,17 +9,25 @@ Welcome to the **GodotEOS documentation**! This wiki provides comprehensive docu
 GodotEOS is a GDExtension that provides **seamless integration** between Godot Engine and Epic Online Services, enabling developers to implement online features such as authentication, achievements, leaderboards, and social features in their Godot games.
 
 ---
-
-## Getting Started
+## 🚀 Getting Started
 
 Before diving into the specific subsystems, make sure you have:
 
 - ✅ **Godot Engine 4.x** installed
 - ✅ **Epic Online Services SDK** configured
 - ✅ **GodotEOS GDExtension** properly set up in your project
+- 📋 **[Epic Dashboard Setup](EpicDashboardSetup)** - Complete EOS product configuration guide
+
+### Quick Setup Checklist
+
+1. **[Create Epic Developer Account](https://dev.epicgames.com/portal/)**
+2. **[Set up your EOS Product](EpicDashboardSetup#step-1-create-your-product)**
+3. **[Configure Authentication](EpicDashboardSetup#step-2-set-up-epic-account-services)**
+4. **[Create Client Credentials](EpicDashboardSetup#step-3-set-up-clients-and-policies)**
+5. **[Enable Game Services](EpicDashboardSetup#step-4-set-up-game-services)**
+6. **[Integrate GodotEOS](EpicDashboardSetup#step-9-godoteos-integration)**
 
 ---
-
 ## Subsystems
 
 The GodotEOS integration is organized into several subsystems, each handling specific aspects of the Epic Online Services functionality:
