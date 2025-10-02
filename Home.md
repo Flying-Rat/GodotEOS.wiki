@@ -22,10 +22,10 @@ Before diving into the specific subsystems, make sure you have:
 
 1. **[Create Epic Developer Account](https://dev.epicgames.com/portal/)**
 2. **[Set up your EOS Product](EpicDashboardSetup#step-1-create-your-product)**
-3. **[Configure Authentication](EpicDashboardSetup#step-2-set-up-epic-account-services)**
-4. **[Create Client Credentials](EpicDashboardSetup#step-3-set-up-clients-and-policies)**
+3. **[Configure Authentication](EpicDashboardSetup#step-2-enable-epic-account-services)**
+4. **[Create Client Credentials](EpicDashboardSetup#step-3-create-clients-and-policies)**
 5. **[Enable Game Services](EpicDashboardSetup#step-4-set-up-game-services)**
-6. **[Integrate GodotEOS](EpicDashboardSetup#step-9-godoteos-integration)**
+6. **[Integrate GodotEOS](EpicDashboardSetup#godoteos-integration)**
 
 ---
 ## Subsystems
