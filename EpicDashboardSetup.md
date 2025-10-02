@@ -6,7 +6,7 @@ This guide provides **essential steps** for setting up your Epic Online Services
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 - ✅ **Epic Games Developer Account** - [Sign up here](https://dev.epicgames.com/portal/)
 - ✅ **Organization created** in the Developer Portal
@@ -14,36 +14,23 @@ This guide provides **essential steps** for setting up your Epic Online Services
 
 ---
 
-## 🚀 Quick Setup Steps
+## Quick Setup Steps
 
 ### 1. Create Your Product
-Navigate to [Your Products](https://dev.epicgames.com/portal/products) and create a new product. See [Product Creation Guide](https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/Overview/index.html) for details.
+Navigate to [Your Products](https://dev.epicgames.com/portal/products) and create a new product. See [Product Creation Guide](https://dev.epicgames.com/docs/epic-online-services/eos-overview) for details.
 
 **Required**: Note your **Product ID** for GodotEOS configuration.
 
 ### 2. Enable Epic Account Services
-Go to **Product Settings** → **Epic Account Services** and enable the service. Configure OAuth settings as needed. See [Epic Account Services Setup](https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/Overview/index.html).
+Go to **Product Settings** → **Epic Account Services** and enable the service. Configure OAuth settings as needed. See [Epic Account Services Setup](https://dev.epicgames.com/docs/epic-account-services/getting-started).
 
 ### 3. Create Clients and Policies
-Create a client in **Product Settings** → **Clients**. Configure policies for your game features. See [Client Management](https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/AuthClients/index.html).
+Create a client in **Product Settings** → **Clients**. Configure policies for your game features. See [Client Management](https://dev.epicgames.com/docs/epic-online-services/client-policy/client-policy-guide).
 
 **Required**: Save your **Client ID** and **Client Secret** securely.
 
 #### Essential Policies for GodotEOS
-Add these basic policies to your client:
-
-```
-basic:profile:displayname:read
-achievements:definitions:read
-achievements:player:read
-achievements:player:write
-stats:player:read
-stats:player:write
-leaderboards:definitions:read
-leaderboards:scores:read
-friends:list:read
-friends:info:read
-```
+Epic provides several predefined client policies. For GodotEOS, we found that the **GameClient /w UnlockAchievements** policy worked best for our implementation. See the [Client Policy Reference](https://dev.epicgames.com/docs/epic-online-services/client-policy/client-policy-reference) for all available options.
 
 ### 4. Set Up Game Services
 Enable required services in **Game Services**:
@@ -80,7 +67,7 @@ See [Testing Guide](https://dev.epicgames.com/docs/services/en-US/Testing/index.
 
 ---
 
-## 📱 GodotEOS Integration
+## GodotEOS Integration
 
 ### Required Configuration
 
@@ -119,7 +106,7 @@ const LIVE_CONFIG = {
 
 ---
 
-## 🧪 Testing Your Setup
+## Testing Your Setup
 
 1. **Test in Sandbox**: Always test EOS integration in your Sandbox environment first
 2. **Verify Authentication**: Test login flows (Launcher, Device ID, Developer)
@@ -128,7 +115,7 @@ const LIVE_CONFIG = {
 
 ---
 
-## 🚨 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -144,7 +131,7 @@ const LIVE_CONFIG = {
 
 ---
 
-## 📝 Key Concepts
+## Key Concepts
 
 ### Stats, Achievements & Leaderboards Relationship
 
@@ -156,7 +143,7 @@ See [Game Services Overview](https://dev.epicgames.com/docs/services/en-US/GameS
 
 ---
 
-## 🔗 Quick Reference
+## Quick Reference
 
 | Service | Dashboard Location | GodotEOS Usage | Documentation |
 |---------|-------------------|----------------|----------------|
@@ -169,7 +156,7 @@ See [Game Services Overview](https://dev.epicgames.com/docs/services/en-US/GameS
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
