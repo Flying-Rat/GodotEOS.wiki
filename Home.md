@@ -13,7 +13,7 @@ GodotEOS is a GDExtension that provides **seamless integration** between Godot E
 
 Before diving into the specific subsystems, make sure you have:
 
-- ✅ **Godot Engine 4.x** installed
+- ✅ **Godot Engine 4.3 and higher** installed
 - ✅ **Epic Online Services SDK** configured
 - ✅ **GodotEOS GDExtension** properly set up in your project
 - 📋 **[Epic Dashboard Setup](EpicDashboardSetup)** - Complete EOS product configuration guide
